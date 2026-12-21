@@ -53,6 +53,17 @@ button.toggle{background-color:transparent}
       }
     }
 
+    const MAX_TITLE_LENGTH = 100;
+    const TITLE_ELLIPSIS = '...';
+
+    function truncateTitle(title) {
+      if (title.length <= MAX_TITLE_LENGTH) {
+        return title;
+      }
+
+      return title.slice(0, MAX_TITLE_LENGTH) + TITLE_ELLIPSIS;
+    }
+
     const EmptyPostsList = () => {
       return (
         html`<div className="container">
@@ -70,7 +81,7 @@ button.toggle{background-color:transparent}
         return (
           html`<div className="post-container" key=${index}>
             <h5 className="post-button button button-outline button-black">
-              ${row.title} | ${row.site} <${CategoryIcon} category=${row.site_category} categoryIcon=${row.site_category_icon} /> <span className="badge">${row.formattedDate}</span> <a href=${row.url} target="blank" rel="noreferrer noopener">🌐</a>
+              ${truncateTitle(row.title)} | ${row.site} <${CategoryIcon} category=${row.site_category} categoryIcon=${row.site_category_icon} /> <span className="badge">${row.formattedDate}</span> <a href=${row.url} target="blank" rel="noreferrer noopener">🌐</a>
             </h5>
             ${contentDiv}
           </div>`
